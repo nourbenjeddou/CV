@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nour Benjeddou — CV</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --navy:  #0a1628;
+      --blue:  #1a56db;
+      --teal:  #0ea5e9;
+      --cyan:  #06b6d4;
+      --gold:  #f59e0b;
+      --white: #ffffff;
+      --gray:  #64748b;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Inter',sans-serif; background:#0d1b2a; color:#e2e8f0; overflow-x:hidden; }
+
+    /* ── HERO ─────────────────────────────────────── */
+    #hero {
+      min-height:100vh;
+      display:flex; align-items:center; justify-content:center;
+      position:relative; overflow:hidden;
+      background:linear-gradient(135deg,#0a1628 0%,#0d2347 50%,#091e3a 100%);
+    }
+    .particles { position:absolute; inset:0; pointer-events:none; }
+    .particle {
+      position:absolute; border-radius:50%; opacity:.15;
+      animation:float linear infinite;
+    }
+    @keyframes float {
+      0%  { transform:translateY(100vh) scale(0); opacity:0; }
+      10% { opacity:.15; }
+      90% { opacity:.08; }
+      100%{ transform:translateY(-10vh) scale(1.2); opacity:0; }
+    }
+    .hero-content {
+      text-align:center; z-index:2; padding:2rem;
+      animation:heroFade 1s ease forwards;
+    }
+    @keyframes heroFade {
+      from{ opacity:0; transform:translateY(30px); }
+      to  { opacity:1; transform:translateY(0); }
+    }
+
+    /* Photo ronde */
+    .hero-photo {
+      width:130px; height:130px;
+      border-radius:50%;
+      border:3px solid var(--teal);
+      object-fit:cover;
+      margin:0 auto 1.2rem;
+      display:block;
+      box-shadow:0 0 30px rgba(14,165,233,.4);
+      animation:glowPhoto 3s ease infinite;
+    }
+    .hero-photo-placeholder {
+      width:130px; height:130px;
+      border-radius:50%;
+      border:3px solid var(--teal);
+      background:rgba(14,165,233,.1);
+      margin:0 auto 1.2rem;
+      display:flex; align-items:center; justify-content:center;
+      font-size:3rem; color:var(--teal);
+      box-shadow:0 0 30px rgba(14,165,233,.3);
+    }
+    @keyframes glowPhoto {
+      0%,100%{ box-shadow:0 0 20px rgba(14,165,233,.3); }
+      50%    { box-shadow:0 0 40px rgba(14,165,233,.6); }
+    }
+
+    .hero-badge {
+      display:inline-block;
+      background:rgba(14,165,233,.15);
+      border:1px solid rgba(14,165,233,.4);
+      color:var(--teal);
+      padding:6px 18px; border-radius:100px;
+      font-size:.8rem; letter-spacing:2px; text-transform:uppercase;
+      margin-bottom:1rem;
+      animation:pulse 3s ease infinite;
+    }
+    @keyframes pulse {
+      0%,100%{ box-shadow:0 0 0 0 rgba(14,165,233,.3); }
+      50%    { box-shadow:0 0 0 10px rgba(14,165,233,0); }
+    }
+    .hero-name {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(2.4rem,6vw,4.5rem);
+      color:#fff; line-height:1.1; margin-bottom:.5rem;
+    }
+    .hero-name span {
+      background:linear-gradient(90deg,var(--teal),var(--cyan),var(--blue));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .hero-title { font-size:1rem; color:#94a3b8; margin-bottom:1.5rem; font-weight:300; letter-spacing:1px; }
+    .hero-contacts {
+      display:flex; flex-wrap:wrap; gap:.8rem;
+      justify-content:center; margin-bottom:1.8rem;
+    }
+    .hero-contacts a {
+      display:flex; align-items:center; gap:8px;
+      color:#cbd5e1; text-decoration:none; font-size:.85rem;
+      padding:7px 14px; border-radius:8px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1);
+      transition:all .3s;
+    }
+    .hero-contacts a:hover { background:rgba(14,165,233,.15); border-color:var(--teal); color:var(--teal); transform:translateY(-2px); }
+    .hero-contacts a i { color:var(--teal); }
+
+    /* QR Code */
+    .qr-wrapper { display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:.5rem; }
+    #qrcode {
+      padding:10px; background:#fff; border-radius:12px; display:inline-block;
+      animation:glowQr 3s ease infinite;
+    }
+    @keyframes glowQr {
+      0%,100%{ box-shadow:0 0 20px rgba(14,165,233,.3); }
+      50%    { box-shadow:0 0 35px rgba(14,165,233,.5); }
+    }
+    .qr-label { font-size:.68rem; color:#475569; letter-spacing:2px; text-transform:uppercase; }
+
+    .scroll-hint {
+      position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:6px;
+      color:#475569; font-size:.75rem;
+    }
+    .scroll-hint .arrow {
+      width:18px; height:18px;
+      border-right:2px solid #475569; border-bottom:2px solid #475569;
+      transform:rotate(45deg);
+      animation:bounce 1.5s ease infinite;
+    }
+    @keyframes bounce {
+      0%,100%{ transform:rotate(45deg) translateY(0); }
+      50%    { transform:rotate(45deg) translateY(5px); }
+    }
+
+    /* ── NAV ─────────────────────────────────────── */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      background:rgba(10,22,40,.88); backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(255,255,255,.05);
+      display:flex; align-items:center; justify-content:center;
+      flex-wrap:wrap; gap:.2rem; padding:0 1rem; height:50px;
+      transform:translateY(-100%); transition:transform .4s;
+    }
+    nav.visible { transform:translateY(0); }
+    nav a {
+      color:#64748b; text-decoration:none; font-size:.78rem;
+      padding:4px 10px; border-radius:6px; transition:all .2s;
+    }
+    nav a:hover { color:var(--teal); background:rgba(14,165,233,.08); }
+
+    /* ── MAIN ────────────────────────────────────── */
+    main { max-width:1000px; margin:0 auto; padding:4rem 1.5rem; }
+
+    .section {
+      margin-bottom:4.5rem;
+      opacity:0; transform:translateY(40px);
+      transition:opacity .7s, transform .7s;
+    }
+    .section.visible { opacity:1; transform:translateY(0); }
+
+    .section-header { display:flex; align-items:center; gap:1rem; margin-bottom:2rem; }
+    .section-icon {
+      width:42px; height:42px; border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.05rem; flex-shrink:0;
+    }
+    .section-title { font-size:1.3rem; font-weight:700; color:#fff; letter-spacing:.5px; }
+    .section-line { flex:1; height:1px; background:linear-gradient(90deg,rgba(14,165,233,.4),transparent); }
+
+    /* ── PROFIL ──────────────────────────────────── */
+    .profil-card {
+      background:linear-gradient(135deg,rgba(26,86,219,.1),rgba(14,165,233,.05));
+      border:1px solid rgba(14,165,233,.2);
+      border-radius:16px; padding:1.8rem;
+      line-height:1.8; color:#cbd5e1; font-size:.95rem;
+      position:relative; overflow:hidden;
+    }
+    .profil-card::before {
+      content:'\201C'; position:absolute; top:-10px; left:20px;
+      font-size:8rem; color:rgba(14,165,233,.07);
+      font-family:Georgia,serif; line-height:1;
+    }
+
+    /* ── TIMELINE ────────────────────────────────── */
+    .timeline { position:relative; padding-left:2rem; }
+    .timeline::before {
+      content:''; position:absolute; left:0; top:8px; bottom:8px;
+      width:2px;
+      background:linear-gradient(180deg,var(--teal),var(--blue),transparent);
+      border-radius:2px;
+    }
+    .timeline-item {
+      position:relative; padding-bottom:1.8rem; padding-left:1.5rem;
+      opacity:0; transform:translateX(-20px); transition:all .5s;
+    }
+    .timeline-item.visible { opacity:1; transform:translateX(0); }
+    .timeline-dot {
+      position:absolute; left:-2.35rem; top:6px;
+      width:13px; height:13px; border-radius:50%;
+      border:2px solid var(--teal); background:#0d1b2a;
+      transition:all .3s;
+    }
+    .timeline-item:hover .timeline-dot { background:var(--teal); box-shadow:0 0 12px var(--teal); }
+    .timeline-card {
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px; padding:1.1rem 1.4rem;
+      transition:all .3s;
+    }
+    .timeline-card:hover { background:rgba(14,165,233,.06); border-color:rgba(14,165,233,.25); transform:translateX(6px); }
+    .timeline-date { font-size:.76rem; color:var(--teal); font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:3px; }
+    .timeline-title { font-size:.98rem; font-weight:600; color:#fff; margin-bottom:2px; }
+    .timeline-place { font-size:.85rem; color:#94a3b8; margin-bottom:5px; }
+    .timeline-detail { font-size:.81rem; color:#64748b; font-style:italic; line-height:1.5; }
+    .badge-rank {
+      display:inline-block;
+      background:linear-gradient(90deg,var(--gold),#f97316);
+      color:#0a1628; font-weight:700; font-size:.76rem;
+      padding:3px 10px; border-radius:100px; margin-top:5px;
+    }
+
+    /* ── STAGE CARDS ─────────────────────────────── */
+    .stages-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:.9rem; }
+    .stage-card {
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.07);
+      border-radius:12px; padding:1rem 1.2rem;
+      transition:all .3s; opacity:0; transform:translateY(20px);
+    }
+    .stage-card.visible { opacity:1; transform:translateY(0); }
+    .stage-card:hover { background:rgba(14,165,233,.07); border-color:rgba(14,165,233,.3); transform:translateY(-4px); box-shadow:0 8px 30px rgba(14,165,233,.1); }
+    .stage-duration { font-size:.73rem; color:var(--cyan); font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:3px; }
+    .stage-specialty { font-size:.93rem; font-weight:600; color:#fff; margin-bottom:2px; }
+    .stage-hospital { font-size:.8rem; color:#64748b; }
+    .stage-desc { font-size:.78rem; color:#475569; margin-top:5px; font-style:italic; }
+
+    /* ── SUB LABEL ───────────────────────────────── */
+    .sub-label {
+      font-size:.76rem; font-weight:600; color:var(--cyan);
+      text-transform:uppercase; letter-spacing:1.5px;
+      margin:1.8rem 0 .8rem; padding-left:.5rem;
+      border-left:3px solid var(--cyan);
+    }
+
+    /* ── TABLEAU ─────────────────────────────────── */
+    .synth-table { width:100%; border-collapse:separate; border-spacing:0 7px; }
+    .synth-table thead tr th {
+      background:rgba(14,165,233,.12); color:var(--teal);
+      font-size:.76rem; text-transform:uppercase; letter-spacing:1px;
+      padding:9px 14px; text-align:left;
+    }
+    .synth-table thead tr th:first-child { border-radius:8px 0 0 8px; }
+    .synth-table thead tr th:last-child  { border-radius:0 8px 8px 0; }
+    .synth-table tbody tr td {
+      background:rgba(255,255,255,.03); padding:11px 14px;
+      font-size:.83rem; color:#94a3b8;
+      border-top:1px solid rgba(255,255,255,.05);
+      border-bottom:1px solid rgba(255,255,255,.05);
+      transition:all .3s;
+    }
+    .synth-table tbody tr:hover td { background:rgba(14,165,233,.06); color:#cbd5e1; }
+    .synth-table tbody tr td:first-child {
+      color:var(--teal); font-weight:700;
+      border-radius:8px 0 0 8px;
+      border-left:1px solid rgba(255,255,255,.05);
+    }
+    .synth-table tbody tr td:last-child {
+      border-radius:0 8px 8px 0;
+      border-right:1px solid rgba(255,255,255,.05);
+      color:#64748b; font-size:.78rem;
+    }
+
+    /* ── FORMATIONS COMPLÉMENTAIRES ──────────────── */
+    .formation-item {
+      display:flex; gap:1.2rem; align-items:flex-start;
+      padding:.8rem 0;
+      border-bottom:1px solid rgba(255,255,255,.05);
+    }
+    .formation-item:last-child { border-bottom:none; }
+    .formation-label {
+      min-width:100px; font-size:.72rem; font-weight:600;
+      color:#64748b; text-transform:uppercase; letter-spacing:1px;
+      padding-top:2px; flex-shrink:0;
+    }
+    .formation-content { font-size:.85rem; color:#94a3b8; line-height:1.6; }
+    .formation-content ul {
+      list-style:none; padding:0; margin:0;
+    }
+    .formation-content ul li {
+      padding:2px 0; color:#94a3b8; font-size:.83rem;
+    }
+    .formation-content ul li::before {
+      content:'›'; color:var(--teal); margin-right:6px; font-weight:700;
+    }
+
+    /* ── BÉNÉVOLAT ───────────────────────────────── */
+    .benevolat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:1rem; }
+    .benevolat-card {
+      display:flex; gap:1rem; align-items:flex-start;
+      background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(249,115,22,.04));
+      border:1px solid rgba(245,158,11,.2);
+      border-radius:14px; padding:1.3rem;
+      transition:all .3s;
+    }
+    .benevolat-card:hover { transform:translateY(-3px); box-shadow:0 10px 35px rgba(245,158,11,.1); }
+    .benevolat-icon {
+      width:46px; height:46px; border-radius:11px;
+      background:linear-gradient(135deg,var(--gold),#f97316);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.2rem; flex-shrink:0; color:#0a1628;
+    }
+    .benevolat-title { font-size:.93rem; font-weight:600; color:#fff; margin-bottom:3px; }
+    .benevolat-place { font-size:.8rem; color:var(--gold); margin-bottom:5px; }
+    .benevolat-desc { font-size:.8rem; color:#94a3b8; line-height:1.55; }
+
+    /* ── COMPÉTENCES ─────────────────────────────── */
+    .skills-group { margin-bottom:1.5rem; }
+    .skills-group-title { font-size:.76rem; font-weight:600; color:var(--teal); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:.7rem; }
+    .skills-tags { display:flex; flex-wrap:wrap; gap:7px; }
+    .skill-tag { padding:5px 13px; border-radius:100px; font-size:.8rem; font-weight:500; border:1px solid; transition:all .3s; cursor:default; }
+    .skill-tag:hover { transform:translateY(-2px); box-shadow:0 4px 15px rgba(0,0,0,.3); }
+    .tag-blue   { background:rgba(26,86,219,.12);  border-color:rgba(26,86,219,.35);  color:#93c5fd; }
+    .tag-teal   { background:rgba(14,165,233,.1);  border-color:rgba(14,165,233,.3);  color:#67e8f9; }
+    .tag-green  { background:rgba(16,185,129,.1);  border-color:rgba(16,185,129,.3);  color:#6ee7b7; }
+    .tag-purple { background:rgba(139,92,246,.1);  border-color:rgba(139,92,246,.3);  color:#c4b5fd; }
+
+    /* ── LANGUES ─────────────────────────────────── */
+    .langs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.9rem; margin-bottom:1.8rem; }
+    .lang-card {
+      background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);
+      border-radius:12px; padding:1.1rem; text-align:center; transition:all .3s;
+    }
+    .lang-card:hover { background:rgba(14,165,233,.08); border-color:rgba(14,165,233,.3); transform:translateY(-3px); }
+    .lang-flag  { font-size:1.9rem; margin-bottom:6px; }
+    .lang-name  { font-size:.92rem; font-weight:600; color:#fff; margin-bottom:3px; }
+    .lang-level { font-size:.75rem; color:var(--teal); }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer { text-align:center; padding:2rem; color:#334155; font-size:.78rem; border-top:1px solid rgba(255,255,255,.05); }
+    footer span { color:var(--teal); }
+
+    @media(max-width:600px){
+      .stages-grid,.benevolat-grid{ grid-template-columns:1fr; }
+      .langs-grid{ grid-template-columns:repeat(3,1fr); }
+      nav a{ font-size:.7rem; padding:4px 7px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#profil">Profil</a>
+  <a href="#formation">Formation</a>
+  <a href="#clinique">Clinique</a>
+  <a href="#stages">Stages</a>
+  <a href="#formations-comp">Formations</a>
+  <a href="#benevolat">Engagement</a>
+  <a href="#competences">Compétences</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="particles" id="particles"></div>
+  <div class="hero-content">
+   
+	<img src="photo.jpg" alt="Nour Benjeddou" class="hero-photo"> 
+    <div class="hero-badge">✦ Médecin Résidente</div>
+    <h1 class="hero-name">Nour <span>Benjeddou</span></h1>
+    <p class="hero-title">Résidente en Médecine de Famille — 1<sup>re</sup> année &nbsp;·&nbsp; Faculté de Médecine de Sousse</p>
+
+    <div class="hero-contacts">
+      <a href="tel:+21623843010"><i class="fas fa-phone"></i> +216 23 843 010</a>
+      <a href="mailto:nourbenjeddou99@gmail.com"><i class="fas fa-envelope"></i> nourbenjeddou99@gmail.com</a>
+      <a href="https://www.linkedin.com/in/nour-benjeddou-5aa5a725b" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+      <a href="#"><i class="fas fa-map-marker-alt"></i> Sousse, Tunisie</a>
+    </div>
+
+    <div class="qr-wrapper">
+      <div id="qrcode"></div>
+      <span class="qr-label">📱 Scanner pour ouvrir le CV</span>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Défiler</span><div class="arrow"></div></div>
+</section>
+
+<main>
+
+  <!-- PROFIL -->
+  <section class="section" id="profil">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(14,165,233,.12);color:var(--teal)"><i class="fas fa-user-md"></i></div>
+      <h2 class="section-title">Profil</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="profil-card">
+      Résidente en médecine de famille, étudiante en fin de cursus à la Faculté de Médecine de Sousse,
+      avec une formation clinique transversale couvrant l'ensemble des spécialités médicales et chirurgicales.
+      En instance de thèse au sein du service de pneumologie du CHU Farhat Hached, je souhaite approfondir
+      mes compétences par une formation complémentaire ciblée afin de consolider mon expertise clinique
+      et contribuer à une prise en charge globale et de qualité du patient.
+    </div>
+  </section>
+
+  <!-- FORMATION -->
+  <section class="section" id="formation">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(139,92,246,.12);color:#a78bfa"><i class="fas fa-graduation-cap"></i></div>
+      <h2 class="section-title">Formation</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-date">2025 — En cours</div>
+          <div class="timeline-title">Résidanat en Médecine de Famille (TCEM)</div>
+          <div class="timeline-place"><i class="fas fa-hospital" style="color:var(--teal);margin-right:5px"></i>Faculté de Médecine de Sousse</div>
+          <div class="badge-rank">🏆 Rang national session 2024 : 1 395</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-date">En cours</div>
+          <div class="timeline-title">Thèse de Doctorat en instance</div>
+          <div class="timeline-place"><i class="fas fa-lungs" style="color:var(--teal);margin-right:5px"></i>Service de Pneumologie — CHU Farhat Hached, Sousse</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-date">2020 — En cours</div>
+          <div class="timeline-title">Doctorat en Médecine</div>
+          <div class="timeline-place"><i class="fas fa-university" style="color:var(--teal);margin-right:5px"></i>Faculté de Médecine de Sousse — Université de Sousse</div>
+          <div class="timeline-detail">1<sup>er</sup> cycle : PCEM1–PCEM2 &nbsp;|&nbsp; 2<sup>e</sup> cycle : DCEM1–DCEM4</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-date">2018</div>
+          <div class="timeline-title">Baccalauréat Sciences Expérimentales</div>
+          <div class="timeline-place"><i class="fas fa-map-marker-alt" style="color:var(--teal);margin-right:5px"></i>Tunisie</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPÉRIENCES CLINIQUES -->
+  <section class="section" id="clinique">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(16,185,129,.12);color:#34d399"><i class="fas fa-stethoscope"></i></div>
+      <h2 class="section-title">Expériences Cliniques</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="sub-label">Résidanat — TCEM1 (2025 – en cours)</div>
+    <div class="stages-grid">
+      <div class="stage-card">
+        <div class="stage-duration">3 mois · en cours</div>
+        <div class="stage-specialty">Psychiatrie</div>
+        <div class="stage-hospital">CHU Farhat Hached, Sousse</div>
+        <div class="stage-desc">Entretien clinique, troubles de l'humeur et anxieux</div>
+      </div>
+      <div class="stage-card">
+        <div class="stage-duration">3 mois</div>
+        <div class="stage-specialty">Pneumologie</div>
+        <div class="stage-hospital">CHU Farhat Hached, Sousse</div>
+        <div class="stage-desc">Pathologies respiratoires chroniques, EFR, travail de thèse</div>
+      </div>
+    </div>
+
+    <div class="sub-label" style="margin-top:2rem">Internat hospitalier — DCEM4 (2024)</div>
+    <div class="stages-grid">
+      <div class="stage-card">
+        <div class="stage-duration">3 mois</div>
+        <div class="stage-specialty">Médecine Interne</div>
+        <div class="stage-hospital">CHU Sahloul, Sousse</div>
+        <div class="stage-desc">Pathologies multi-systémiques, raisonnement clinique intégré</div>
+      </div>
+      <div class="stage-card">
+        <div class="stage-duration">3 mois</div>
+        <div class="stage-specialty">Chirurgie Orthopédique</div>
+        <div class="stage-hospital">Hôpital Aghalba, Kairouan</div>
+        <div class="stage-desc">Gestion pré/post-opératoire, traumatologie</div>
+      </div>
+      <div class="stage-card">
+        <div class="stage-duration">3 mois</div>
+        <div class="stage-specialty">Gynécologie-Obstétrique</div>
+        <div class="stage-hospital">Hôpital Ibn Jazzar, Kairouan</div>
+        <div class="stage-desc">Suivi de grossesse, urgences obstétricales, accouchements</div>
+      </div>
+      <div class="stage-card">
+        <div class="stage-duration">3 mois</div>
+        <div class="stage-specialty">Néonatologie</div>
+        <div class="stage-hospital">CHU Farhat Hached, Sousse</div>
+        <div class="stage-desc">Soins au nouveau-né, réanimation néonatale, prématurité</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCOURS DE STAGES -->
+  <section class="section" id="stages">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(6,182,212,.12);color:var(--cyan)"><i class="fas fa-clipboard-list"></i></div>
+      <h2 class="section-title">Parcours de Stages — 2<sup>e</sup> Cycle</h2>
+      <div class="section-line"></div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="synth-table">
+        <thead>
+          <tr><th>Cycle</th><th>Spécialités (rotations 2–8 semaines)</th><th>Établissement</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>DCEM1</td>
+            <td>Anesthésie-Réanimation, Chirurgie Générale, Chirurgie Orthopédique, Urologie, Neurochirurgie, Neurologie, Gastro-entérologie, Médecine Interne, Maladies Infectieuses, Rhumatologie, Cardiologie, Pneumologie, Néphrologie, Endocrinologie</td>
+            <td>CHU Farhat Hached & CHU Sahloul, Sousse</td>
+          </tr>
+          <tr>
+            <td>DCEM2</td>
+            <td>Pédiatrie (×2), Gynécologie-Obstétrique, Psychiatrie, Dermatologie</td>
+            <td>CHU Farhat Hached & Sahloul — Hôp. Militaire, Tunis</td>
+          </tr>
+          <tr>
+            <td>DCEM3</td>
+            <td>Médecine d'Urgences, Ophtalmologie, ORL, Dermatologie, Médecine du Travail, SAMU</td>
+            <td>CHU Farhat Hached & CHU Sahloul, Sousse</td>
+          </tr>
+          <tr>
+            <td>PCEM</td>
+            <td>Chirurgie Orthopédique (3 sem.) · Médecine Interne (3 sem.) — stages d'été</td>
+            <td>CTGB · Hôpital Militaire, Tunis</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FORMATIONS COMPLÉMENTAIRES -->
+  <section class="section" id="formations-comp">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(245,158,11,.12);color:#fbbf24"><i class="fas fa-book-medical"></i></div>
+      <h2 class="section-title">Formations Complémentaires</h2>
+      <div class="section-line"></div>
+    </div>
+    <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.2rem 1.5rem">
+
+      <div class="formation-item">
+        <div class="formation-label">Masterclass</div>
+        <div class="formation-content">Mesure de la Pression Artérielle : MAPA et HTA</div>
+      </div>
+
+      <div class="formation-item">
+        <div class="formation-label">Cours du Collège</div>
+        <div class="formation-content">
+          <ul>
+            <li>L'HTA en première ligne : prévention et prise en charge</li>
+            <li>Prise en charge des maladies cardiovasculaires en première ligne et contextes spécifiques</li>
+            <li>Prise en charge des pathologies cardiaques en première ligne</li>
+            <li>Prise en charge du diabète en première ligne</li>
+            <li>Prise en charge des infections en première ligne</li>
+            <li>Prise en charge des pathologies gastro-entérologiques en première ligne</li>
+            <li>Prise en charge des pathologies psychiatriques en première ligne</li>
+            <li>Notions de droit médical</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="formation-item">
+        <div class="formation-label">EPU</div>
+        <div class="formation-content">Les vertiges : Diagnostic et conduite à tenir</div>
+      </div>
+
+      <div class="formation-item">
+        <div class="formation-label">Séminaire</div>
+        <div class="formation-content">Troubles anxieux et dépressifs en médecine générale</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ENGAGEMENT & BÉNÉVOLAT -->
+  <section class="section" id="benevolat">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(245,158,11,.12);color:var(--gold)"><i class="fas fa-heart"></i></div>
+      <h2 class="section-title">Engagement, Bénévolat & Associations</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="benevolat-grid">
+
+      <div class="benevolat-card">
+        <div class="benevolat-icon"><i class="fas fa-syringe"></i></div>
+        <div>
+          <div class="benevolat-title">Vaccinatrice bénévole — Campagne anti-COVID-19</div>
+          <div class="benevolat-place"><i class="fas fa-map-marker-alt"></i> Centre de vaccination, Radès, Ben Arous &nbsp;·&nbsp; 2021 (2 mois)</div>
+          <div class="benevolat-desc">Vaccination de masse, sensibilisation communautaire, coordination logistique.</div>
+        </div>
+      </div>
+
+      <div class="benevolat-card">
+        <div class="benevolat-icon" style="background:linear-gradient(135deg,#ec4899,#f43f5e)"><i class="fas fa-ribbon"></i></div>
+        <div>
+          <div class="benevolat-title">Campagne de sensibilisation — Octobre Rose</div>
+          <div class="benevolat-place"><i class="fas fa-users"></i> Assocai-Med Sousse &nbsp;·&nbsp; Octobre 2022</div>
+          <div class="benevolat-desc">Sensibilisation au dépistage du cancer du sein, action communautaire.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES & LANGUES -->
+  <section class="section" id="competences">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(26,86,219,.12);color:#818cf8"><i class="fas fa-brain"></i></div>
+      <h2 class="section-title">Compétences & Langues</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="langs-grid">
+      <div class="lang-card">
+        <div class="lang-name">Arabe</div>
+        <div class="lang-level">Langue maternelle</div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-name">Français</div>
+        <div class="lang-level">Courant</div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-name">Anglais</div>
+        <div class="lang-level">Intermédiaire</div>
+      </div>
+    </div>
+
+    <div class="skills-group">
+      <div class="skills-group-title">Compétences cliniques</div>
+      <div class="skills-tags">
+        <span class="skill-tag tag-teal">Présentation clinique</span>
+        <span class="skill-tag tag-teal">Raisonnement diagnostique</span>
+        <span class="skill-tag tag-teal">Gestion des urgences</span>
+        <span class="skill-tag tag-teal">Communication médecin-patient</span>
+      </div>
+    </div>
+
+    <div class="skills-group">
+      <div class="skills-group-title">Compétences transversales</div>
+      <div class="skills-tags">
+        <span class="skill-tag tag-blue">Tenue du dossier médical</span>
+        <span class="skill-tag tag-blue">Travail en équipe soignante</span>
+        <span class="skill-tag tag-blue">Recherche bibliographique</span>
+        <span class="skill-tag tag-blue">Suite Office</span>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.1);border-radius:12px;padding:1.1rem 1.4rem;margin-top:1rem;color:#64748b;font-size:.88rem">
+      <i class="fas fa-user-tie" style="color:var(--teal);font-size:1.1rem"></i>
+      Références disponibles sur demande — praticiens hospitaliers ou universitaires
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Faculté de Médecine de Sousse — Université de Sousse &nbsp;·&nbsp; <span>Nour Benjeddou</span> © 2025</p>
+</footer>
+
+<script>
+  // ── QR Code ───────────────────────────────────────────────
+  new QRCode(document.getElementById('qrcode'), {
+    text: window.location.href,
+    width: 120, height: 120,
+    colorDark: '#0a1628', colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  // ── Particules ────────────────────────────────────────────
+  const container = document.getElementById('particles');
+  const colors = ['#0ea5e9','#06b6d4','#1a56db','#8b5cf6','#ffffff'];
+  for(let i=0;i<35;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const s=Math.random()*6+2;
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*10}s`;
+    container.appendChild(p);
+  }
+
+  // ── Navbar ────────────────────────────────────────────────
+  window.addEventListener('scroll',()=>{
+    document.getElementById('navbar').classList.toggle('visible',window.scrollY>window.innerHeight*.6);
+  });
+
+  // ── Animations scroll ─────────────────────────────────────
+  const obs=new IntersectionObserver(
+    e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),
+    {threshold:.1}
+  );
+  document.querySelectorAll('.section,.timeline-item').forEach(el=>obs.observe(el));
+
+  document.querySelectorAll('.stage-card').forEach((c,i)=>{
+    const o=new IntersectionObserver(e=>{
+      e.forEach(x=>{if(x.isIntersecting)setTimeout(()=>x.target.classList.add('visible'),i*80);});
+    },{threshold:.1});
+    o.observe(c);
+  });
+
+  document.querySelectorAll('.timeline-item').forEach((item,i)=>{
+    item.style.transitionDelay=`${i*.12}s`;
+  });
+</script>
+</body>
+</html>
